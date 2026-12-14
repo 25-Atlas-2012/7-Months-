@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>7 Months 🌱</title>
-<!-- Music + sound effects are synthesized live with the Web Audio API (no audio files). Browsers only allow sound after a tap, so it all starts with the first tap on the watering can. -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -14,7 +13,6 @@ body.end{cursor:default}
 #dots i{width:9px;height:9px;border-radius:50%;background:#ffffff22;transition:.8s}
 #dots i.on{background:#ff8fb8;box-shadow:0 0 10px #ff8fb8}
 
-/* sound toggles */
 #tg{position:fixed;top:calc(env(safe-area-inset-top,0px) + 4px);right:calc(env(safe-area-inset-right,0px) + 10px);z-index:9;display:flex;gap:8px}
 .tg{position:relative;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff14;color:#ffe9b8;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .3s,background .3s}
 .tg:hover{background:#ffffff26}
@@ -24,12 +22,9 @@ body.end{cursor:default}
 
 #stage{flex:1;position:relative;min-height:0;font-size:min(1.5vh,2.4vw);--fw:clamp(64px,16vw,110px);cursor:pointer}
 #stage::after{content:"";position:absolute;left:50%;bottom:-2em;width:min(90vw,520px);height:7em;transform:translateX(-50%);background:radial-gradient(ellipse,#3a8a5a77,transparent 70%)}
-#snd{position:absolute;top:.4rem;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.05em;color:#ffe9b8;opacity:.7;pointer-events:none;transition:opacity 1s}
-body.go #snd{opacity:0}
 .ff{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 3px #ffd36b88;opacity:0;animation:fl var(--t) ease-in-out infinite alternate}
 @keyframes fl{0%{opacity:0;transform:none}50%{opacity:.9}100%{opacity:0;transform:translate(var(--x),var(--y))}}
 
-/* plant */
 .plant{position:absolute;bottom:0;left:50%;width:12em;height:100%;transform:translateX(-50%) translateY(0) scale(1);transform-origin:50% 100%;z-index:2;pointer-events:none;transition:opacity 2.6s ease-in-out,transform 3.4s ease-in-out,visibility 0s 3.4s}
 body.end .plant{opacity:0;transform:translateX(-50%) translateY(-2.4em) scale(1.05);visibility:hidden}
 .pot{position:absolute;bottom:0;left:50%;width:9em;height:6.6em;margin-left:-4.5em}
@@ -52,7 +47,6 @@ body.end .plant{opacity:0;transform:translateX(-50%) translateY(-2.4em) scale(1.
 .drop{position:absolute;bottom:7em;width:.55em;height:.95em;margin-left:-.27em;border-radius:50%/65% 65% 35% 35%;background:linear-gradient(#d6f6ff,#6cc8ff);opacity:0;animation:drop .8s cubic-bezier(.5,0,1,.6) both}
 @keyframes drop{0%{opacity:0;transform:translateY(-28em)}12%,88%{opacity:1}100%{opacity:0;transform:none}}
 
-/* figures */
 .fig{position:absolute;bottom:0;width:var(--fw);z-index:3;animation:bob 3.2s ease-in-out infinite}
 #fl{left:3vw}#fr{right:3vw;animation-delay:-1.6s;--r:12deg}
 .fig svg{display:block;width:100%;stroke:#f5e6c8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -61,7 +55,6 @@ body.end .plant{opacity:0;transform:translateX(-50%) translateY(-2.4em) scale(1.
 @keyframes bob{50%{transform:translateY(-4px)}}
 @keyframes talk{to{transform:translateY(-10px)}}
 
-/* speech bubbles */
 .b{position:absolute;z-index:6;bottom:calc(var(--fw)*2 + 26px);width:max-content;min-width:150px;max-width:min(88vw,400px);max-height:min(340px,calc(100% - var(--fw)*2 - 36px));display:flex;flex-direction:column;padding:.85rem 1rem .55rem;border-radius:1.3rem;color:#3b2a24;font-size:15px;background:var(--c);box-shadow:0 12px 36px #000a;opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1)}
 .b.show{opacity:1;transform:none;pointer-events:auto}
 .b::after{content:"";position:absolute;bottom:-8px;width:18px;height:18px;background:var(--c);transform:rotate(45deg);border-radius:0 0 5px 0}
@@ -71,7 +64,6 @@ body.end .plant{opacity:0;transform:translateX(-50%) translateY(-2.4em) scale(1.
 .t::-webkit-scrollbar{width:5px}.t::-webkit-scrollbar-thumb{background:#b98a6a99;border-radius:5px}
 .b small{display:block;text-align:right;font-size:11px;opacity:.55;margin-top:.35rem;animation:pulse 1.6s ease-in-out infinite}
 
-/* UI */
 #ui{position:relative;z-index:7;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:.3rem 0 calc(env(safe-area-inset-bottom,0px) + 18px);transition:opacity 1.5s}
 #hint{min-height:1.5em;font-size:14px;letter-spacing:.04em;color:#ffe9b8;opacity:0;transition:opacity .6s;text-align:center}
 #hint.on{opacity:.95;animation:pulse 2.2s ease-in-out infinite}
@@ -84,7 +76,6 @@ body.end .plant{opacity:0;transform:translateX(-50%) translateY(-2.4em) scale(1.
 #water svg{width:46px;height:38px;fill:currentColor;transition:transform .6s}
 #water.pour svg{transform:rotate(28deg)}
 
-/* finale: warm glow behind (z1) · floating bits (z4) · text always on top (z5) */
 #glow{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 3.5s;background:radial-gradient(ellipse at 50% 74%,#ffcf8fc0,#f08a5d88 40%,#7a3a1c33 68%,#2a120a00 92%)}
 #fin{position:fixed;inset:0;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8vw 30vh;text-align:center}
 #fin p{max-width:20em;font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,5vw,32px);line-height:1.4;text-shadow:0 2px 18px #000b;opacity:0;transform:translateY(12px);transition:opacity 2s 1.8s,transform 2s 1.8s}
@@ -107,7 +98,6 @@ body.end #ui{opacity:0;pointer-events:none}
 </div>
 
 <div id="stage">
-  <div id="snd">🎧 Best with sound on</div>
   <div class="plant" id="plant">
     <div id="rain"></div>
     <div class="stem" id="stem"><div class="flower" id="flo"></div></div>
@@ -134,332 +124,80 @@ body.end #ui{opacity:0;pointer-events:none}
 
 <script>
 const $=s=>document.querySelector(s);
-/* "Y" = You (👑, left figure) · "H" = Her (🎀, right figure) */
 const M=[
-[
-["H","Rororororoorororoororororororoororororororororororoororororororororo"],
-["H","CONTRACT OVERRRRRRR 😭😭😭😭😭😭😭😭😭😭😭😭😭🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀"],
-["H","AAPKE INTEZAR KI GHADI KHATAM HOTI HAIIIIIIIIIIIII 😭😭😭😭😭😭😭😭😭😭😭😭"],
-["Y","Ikkkkk 👹👹👹👹😭😭😭✨✨✨✨"],
-["H","And ignore the time mene bhooto ki tarah msg kiya hai but still 😭😭😭😭😭😭😭😭😭😭😭😭😭 over ho gyaaaaaaaa and u did soooo welllllll 😭😭😭😭😭😭😭😭😭😭🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀"],
-["Y","U too... ignore the time 😂😭😭 chancheww 😭😭"]
-],
-[
-["H","Happyyyyyy 2 monthssssss chur chur naannnnnnnnn 🫀🫀💗🫀❤️🫀❤️❤️🫀❤️🫀💗🫀💗🫀💗🫀🫀💗🫀💗🫀💗🫀❤️✨❤️✨❤️✨❤️✨❤️✨❤️💗🫀💗🫀💗🫀💗🫀💗🫀❤️✨❤️✨❤️✨❤️✨"],
-["Y","Happyyy 2 monthsss tooo uuuuuu toooooo 🫂🫂🫂🫀❤️🫀❤️🫀❤️🫀❤️❤️💕❤️💕❤️💕💕💕🧡🧡🧡💕❤️❤️❤️❤️✨✨✨✨✨"]
-],
-[
-["Y","It hass officially been 3 monthss mdd 🥹🥹✨✨ Thaa iss 90 days of me waking up....knowing I havee someone speciall 🥹🩷🩷✨ Happyyy 3 monthsss, loveee 🥹🥹💕💕"],
-["H","Awwwwwwwrrrrrr cutuuuu pieeee ❤️🤍❤️🤍❤️ thasss soooo pyaraaa bachhaa of youuuu ✨💙 Happyy 3 months u kooo bhiiiiiiiii 😭😭😭💛💛💛💛💛"]
-],
-[
-["Y","Happpyyuyyyyyyyyyy 4 montthhhhsssssssssssss mdmdmdddddd 👹👹👹👹👹💝💝💝💝💝💝💝💝💝💝💝💝💝🎉🎉🎉🎉🎉💌💌 Atpp itt jussss feelsss likeee uve becomee a part of my lifeee andd honestly I dontt even wemembuuuuu what itt feltt likee beforeee u were in itt 🥹🥹🥹❤️❤️❤️❤️ Chanchhuuu forr beinggg hereee mdmmddd 🥹🥹 Alsoooooo.... nott too mentionnnnn, happyy cheeseburgerss dayyyy 😂😂😂🫀🫀"],
-["H","Happpyyyyyyy 4 monthsssssss rrororoorororoorrororororororroorororrrrrrr 😂😂😂😂😂😂💖💖💖💖💖💖💖💖💖💖💖💖💖💖💖💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛 Awwwwwwwwrrrrrr ☺️☺️☺️☺️❤️❤️❤️❤️❤️ thasss sooo payaraaa bachhaaa of uuu 🥹🥹🥹 Nooo chanchssss neededdd rorororrrr mee uu alwayssss saath saathhh onlyyy 🥰🥰🥰🥰🩷🩷🩷 Heyyy bhagwannn 🤦🏻‍♀️🤦🏻‍♀️🤦🏻‍♀️🤦🏻‍♀️ haaaa okayyy happy cheeseburger dayyy 😂😂😂🫀🫀🫀🫀"]
-],
-[
-["Y","Ittt isss finallyy Octoberrrrrr 15thhhhh 😭😭😭😭......once againnnn 😭 Andd happyy 5 monthhsss btwwww 🥹🥹🤭🤭💗💗💗💗 mee wuvsssss uuuuuu allllooooooooooooo'''' 😂😂💝💝💝💝💝💝💝💝💝"],
-["H","Yaaaaa uuuu koooo bhiiiiii 🥰🥰🥰🥰🥰💕💕💕💕💕💕💕 Yesssssss rororororrrrr 🥹🥹🥹🥹🩷🩷🩷🩷🩷🩷 Awwwwwwww meeee wuvssss youuuuu tamatarrrrer 😂😂😂💖💖💖💖💖💖💖💖💖"]
-],
-[
-["H","HAPPPYYYY 6 MONTHSSSSS RORORORORORORORRRR 😭😭😭😭😭😭😭😭😭😭😭😭😭😭 HUMEEE AADHAAA SAAALLL HOOOO GYAAAAAA 🥹🥹🥹🥹🥹🥹🥹💗💗💗💗💗💗💗 INNI JALDIII HOW U KE SAATH INNA SAARA TIME NIKAL GYAAA YAAARRRR BUT YEH SABSE BEST TIMEE THAAA 💕💕💕💕💕💕💕💕💕 MEEE SOOOO HAPPPYYYYY ANDD ME WANT TO MEET UUU JALDIIII SEEE ABBB 🥺🥺🥺🥺💝💝💝💝💝💝 AESEE HIII TIME NIKAL JAAYEGAA ANDD THENN THE MOST AWAITED 9-10 SAAL BHI AA JAAYENGEE WHEN WE WILL BE ABLE TO FINALLY MEET ACHHE SEEE 🫠🫠🫠🫠🫠💞💞💞💞💞💞 MUZZE ABHI BHI WISHTE HUE AESA LAG RHA HAI KI ABHI TOH 1-2 MONTHS HI HUEE THEE AND AB AADHA SAAL 🤧🤧🤧🤧🫀🫀🫀🫀🫀🫀🫀🫀 I WANT HUM AAGE BHI AESEE HI SAME TO SAME ROROR MD RHEEE ANDD TOGETHER MEMORIES BANAY PYAARI PYAARI 🥹🥹🥹🥹🥹💓💓💓💓💓💓 AGAIN SEE HAPPY 6 MONTHSSS MEWEEEE BACHHEEE KOOOO WHOO ISS JUSS A BABYYY AND MY PERSONAL BAWLA KIDDOPIAA WHO USED TO LOOK LIKE A CHOCO CHIP MUFFIN AND DOUGHNUT WITH NUTELLA ON TOP DECORATED WITH COLOURFUL SPRINKLERS 💅💅💅💅💅✨✨✨✨✨ 🩷🩷🩷🩷🩷🩷🩷🩷🩷🩷🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️"],
-["Y","SAMEE TOO UUUU MDDMDMDDDDD 😭😭💗💗💗💗💗 YAAAA 😭😭😭 MEE TOHHH COMPLETELY FORGOTT KALL, EVEN THOUGH ME WASS WAITING FOR THIS DAYY INNE TIMEE SEE 😭😭😭💞💞💞💞💞💞💞 I PEDIGREEE 🥹🥹🥹🥹 YAA.... THODA SA TIME AURR AND WE WILL ACHE SE BE ABLE TO MEET AND REVEALL EVERYTHING 😭😭😭😭 US 9 YEARSS BAAD -👇🏻😂😂 VO TOHH GANDIII SI THEORYY OF RELATIVITY 😭😭😭😭.....UUU KE SAATHH TIMEE INNI JALDI JALDI CHALA JAATA HAI...FIR MEETNE KE LIYE WAIT KARNA YEARSS KE INTEZARR JESA LAGTA HAI 😭😭😭💞💞💞💞💞💞 YAA USKE LIYEE TOHH U NAWWW WORRYYY 🙂‍↔️🙂‍↔️🙂‍↔️🙂‍↔️🙂‍↔️.....WE WILL STAY ROROR MDDD FOREVVA ANDD EVVAAAA 🙂‍↕️🙂‍↕️🙂‍↕️🙂‍↕️ ✨✨✨✨🩷🩷🩷🩷 YAAA 🥹🥹...ABHII TOHH ICE CREAMM BHI EATA KARENGE HAR 15THH KOOO 👹👹💖💖💖 UUU KOOO VERYYY HAPPY 6 MONTHHSSS MDDD 😭😭😭😭😭😭.....AREE BASS BASSS, INNE ADJECTIVESSSS 😂😂✨✨✨✨ LASTLYY.... HALF A YEAR DOWN 🥹, SO MANY MORE CHAPTERS AND DOORS(😉😉) TO GOOOOOO.... I WUVV YOUUUUUUU 🥹🥹🥹🥹🫀🫀🫀💗💗💗"]
-]
+[["H","Rororororoorororoororororororoororororororororororoororororororororo"],["H","CONTRACT OVERRRRRRR 😭😭😭😭😭😭😭😭😭😭😭😭😭🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀"],["H","AAPKE INTEZAR KI GHADI KHATAM HOTI HAIIIIIIIIIIIII 😭😭😭😭😭😭😭😭😭😭😭😭"],["Y","Ikkkkk 👹👹👹👹😭😭😭✨✨✨✨"],["H","And ignore the time mene bhooto ki tarah msg kiya hai but still 😭😭😭😭😭😭😭😭😭😭😭😭😭 over ho gyaaaaaaaa and u did soooo welllllll 😭😭😭😭😭😭😭😭😭😭🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀🎀"],["Y","U too... ignore the time 😂😭😭 chancheww 😭😭"]],
+[["H","Happyyyyyy 2 monthssssss chur chur naannnnnnnnn 🫀🫀💗🫀❤️🫀❤️❤️🫀❤️🫀💗🫀💗🫀💗🫀🫀💗🫀💗🫀💗🫀❤️✨❤️✨❤️✨❤️✨❤️✨❤️💗🫀💗🫀💗🫀💗🫀💗🫀❤️✨❤️✨❤️✨❤️✨"],["Y","Happyyy 2 monthsss tooo uuuuuu toooooo 🫂🫂🫂🫀❤️🫀❤️🫀❤️🫀❤️❤️💕❤️💕❤️💕💕💕🧡🧡🧡💕❤️❤️❤️❤️✨✨✨✨✨"]],
+[["Y","It hass officially been 3 monthss mdd 🥹🥹✨✨ Thaa iss 90 days of me waking up....knowing I havee someone speciall 🥹🩷🩷✨ Happyyy 3 monthsss, loveee 🥹🥹💕💕"],["H","Awwwwwwwrrrrrr cutuuuu pieeee ❤️🤍❤️🤍❤️ thasss soooo pyaraaa bachhaa of youuuu ✨💙 Happyy 3 months u kooo bhiiiiiiiii 😭😭😭💛💛💛💛💛"]],
+[["Y","Happpyyuyyyyyyyyyy 4 montthhhhsssssssssssss mdmdmdddddd 👹👹👹👹👹💝💝💝💝💝💝💝💝💝💝💝💝💝🎉🎉🎉🎉🎉💌💌 Atpp itt jussss feelsss likeee uve becomee a part of my lifeee andd honestly I dontt even wemembuuuuu what itt feltt likee beforeee u were in itt 🥹🥹🥹❤️❤️❤️❤️ Chanchhuuu forr beinggg hereee mdmmddd 🥹🥹 Alsoooooo.... nott too mentionnnnn, happyy cheeseburgerss dayyyy 😂😂😂🫀🫀"],["H","Happpyyyyyyy 4 monthsssssss rrororoorororoorrororororororroorororrrrrrr 😂😂😂😂😂😂💖💖💖💖💖💖💖💖💖💖💖💖💖💖💖💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛 Awwwwwwwwrrrrrr ☺️☺️☺️☺️❤️❤️❤️❤️❤️ thasss sooo payaraaa bachhaaa of uuu 🥹🥹🥹 Nooo chanchssss neededdd rorororrrr mee uu alwayssss saath saathhh onlyyy 🥰🥰🥰🥰🩷🩷🩷 Heyyy bhagwannn 🤦🏻‍♀️🤦🏻‍♀️🤦🏻‍♀️🤦🏻‍♀️ haaaa okayyy happy cheeseburger dayyy 😂😂😂🫀🫀🫀🫀"]],
+[["Y","Ittt isss finallyy Octoberrrrrr 15thhhhh 😭😭😭😭......once againnnn 😭 Andd happyy 5 monthhsss btwwww 🥹🥹🤭🤭💗💗💗💗 mee wuvsssss uuuuuu allllooooooooooooo'''' 😂😂💝💝💝💝💝💝💝💝💝"],["H","Yaaaaa uuuu koooo bhiiiiii 🥰🥰🥰🥰🥰💕💕💕💕💕💕💕 Yesssssss rororororrrrr 🥹🥹🥹🥹🩷🩷🩷🩷🩷🩷 Awwwwwwww meeee wuvssss youuuuu tamatarrrrer 😂😂😂💖💖💖💖💖💖💖💖💖"]],
+[["H","HAPPPYYYY 6 MONTHSSSSS RORORORORORORORRRR 😭😭😭😭😭😭😭😭😭😭😭😭😭😭 HUMEEE AADHAAA SAAALLL HOOOO GYAAAAAA 🥹🥹🥹🥹🥹🥹🥹💗💗💗💗💗💗💗 INNI JALDIII HOW U KE SAATH INNA SAARA TIME NIKAL GYAAA YAAARRRR BUT YEH SABSE BEST TIMEE THAAA 💕💕💕💕💕💕💕💕💕 MEEE SOOOO HAPPPYYYYY ANDD ME WANT TO MEET UUU JALDIIII SEEE ABBB 🥺🥺🥺🥺💝💝💝💝💝💝 AESEE HIII TIME NIKAL JAAYEGAA ANDD THENN THE MOST AWAITED 9-10 SAAL BHI AA JAAYENGEE WHEN WE WILL BE ABLE TO FINALLY MEET ACHHE SEEE 🫠🫠🫠🫠🫠💞💞💞💞💞💞 MUZZE ABHI BHI WISHTE HUE AESA LAG RHA HAI KI ABHI TOH 1-2 MONTHS HI HUEE THEE AND AB AADHA SAAL 🤧🤧🤧🤧🫀🫀🫀🫀🫀🫀🫀🫀 I WANT HUM AAGE BHI AESEE HI SAME TO SAME ROROR MD RHEEE ANDD TOGETHER MEMORIES BANAY PYAARI PYAARI 🥹🥹🥹🥹🥹💓💓💓💓💓💓 AGAIN SEE HAPPY 6 MONTHSSS MEWEEEE BACHHEEE KOOOO WHOO ISS JUSS A BABYYY AND MY PERSONAL BAWLA KIDDOPIAA WHO USED TO LOOK LIKE A CHOCO CHIP MUFFIN AND DOUGHNUT WITH NUTELLA ON TOP DECORATED WITH COLOURFUL SPRINKLERS 💅💅💅💅💅✨✨✨✨✨ 🩷🩷🩷🩷🩷🩷🩷🩷🩷🩷🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️"],["Y","SAMEE TOO UUUU MDDMDMDDDDD 😭😭💗💗💗💗💗 YAAAA 😭😭😭 MEE TOHHH COMPLETELY FORGOTT KALL, EVEN THOUGH ME WASS WAITING FOR THIS DAYY INNE TIMEE SEE 😭😭😭💞💞💞💞💞💞💞 I PEDIGREEE 🥹🥹🥹🥹 YAA.... THODA SA TIME AURR AND WE WILL ACHE SE BE ABLE TO MEET AND REVEALL EVERYTHING 😭😭😭😭 US 9 YEARSS BAAD -👇🏻😂😂 VO TOHH GANDIII SI THEORYY OF RELATIVITY 😭😭😭😭.....UUU KE SAATHH TIMEE INNI JALDI JALDI CHALA JAATA HAI...FIR MEETNE KE LIYE WAIT KARNA YEARSS KE INTEZARR JESA LAGTA HAI 😭😭😭💞💞💞💞💞💞 YAA USKE LIYEE TOHH U NAWWW WORRYYY 🙂‍↔️🙂‍↔️🙂‍↔️🙂‍↔️🙂‍↔️.....WE WILL STAY ROROR MDDD FOREVVA ANDD EVVAAAA 🙂‍↕️🙂‍↕️🙂‍↕️🙂‍↕️ ✨✨✨✨🩷🩷🩷🩷 YAAA 🥹🥹...ABHII TOHH ICE CREAMM BHI EATA KARENGE HAR 15THH KOOO 👹👹💖💖💖 UUU KOOO VERYYY HAPPY 6 MONTHHSSS MDDD 😭😭😭😭😭😭.....AREE BASS BASSS, INNE ADJECTIVESSSS 😂😂✨✨✨✨ LASTLYY.... HALF A YEAR DOWN 🥹, SO MANY MORE CHAPTERS AND DOORS(😉😉) TO GOOOOOO.... I WUVV YOUUUUUUU 🥹🥹🥹🥹🫀🫀🫀💗💗💗"]]
 ];
 
 const HT=[3.6,7.5,11.5,15.5,19.5,23.5,27.5,29.5];
 const stage=$('#stage'),plant=$('#plant'),stem=$('#stem'),flo=$('#flo'),water=$('#water'),hint=$('#hint');
 const bub={Y:$('#bl'),H:$('#br')},fig={Y:$('#fl'),H:$('#fr')};
 
-/* stick figures */
 const F='<svg viewBox="0 0 60 120"><circle cx="30" cy="24" r="13"/><path d="M30 37v42M30 50 10 70M30 50l20 20M30 79 15 114M30 79l15 35"/><circle cx="25.5" cy="23" r="1.6" fill="#f5e6c8" stroke="none"/><circle cx="34.5" cy="23" r="1.6" fill="#f5e6c8" stroke="none"/><path d="M26 29q4 3.5 8 0" stroke-width="2"/></svg>';
 fig.Y.innerHTML=F+'<span class="acc">👑</span>';
 fig.H.innerHTML=F+'<span class="acc">🎀</span>';
 
-/* leaves, petals, fireflies */
 [100,82,66,52,38,26,15].forEach((b,n)=>[1,-1].forEach(d=>{const l=document.createElement('i');l.className='lf';l.dataset.n=n;l.style.cssText=`bottom:${b}%;--d:${d}`;stem.append(l)}));
 for(let i=0;i<10;i++){const p=document.createElement('i');p.className='pt';p.style.cssText=`--a:${i*36}deg;transition-delay:${i*.12}s;background:linear-gradient(#ffdbe9,${i%2?'#ff7fae':'#ff5f9a'})`;flo.append(p)}
 flo.insertAdjacentHTML('beforeend','<b class="core"></b>');
 for(let i=0;i<22;i++){const f=document.createElement('i');f.className='ff';f.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--x:${Math.random()*60-30}px;--y:${-Math.random()*60}px;--t:${3+Math.random()*4}s;animation-delay:${-Math.random()*6}s`;stage.prepend(f)}
 
-/* ───── SOUND · everything is synthesized with Web Audio (no files) ───── */
 const AC=window.AudioContext||window.webkitAudioContext;
 let A,MB,SB,PAD,DLY,NB,dead=false,musicOn=true,sfxOn=true,mood=0,ck=0,nextChord=-9,nextNote=-9,mel=2;
 const CHL=8,cl=[],mtof=m=>440*Math.pow(2,(m-69)/12);
-/* [bass, pad notes, melody notes]  ·  Fmaj7 → Em7 → Dm7 → Cmaj9 */
-const CH=[
-  [41,[48,57,60,64],[69,72,76,79,81,84]],
-  [40,[47,55,59,62],[71,74,76,79,83,86]],
-  [38,[45,53,57,60],[69,72,74,77,81,84]],
-  [36,[52,55,59,62],[72,74,76,79,83,84]]
-];
+const CH=[[41,[48,57,60,64],[69,72,76,79,81,84]],[40,[47,55,59,62],[71,74,76,79,83,86]],[38,[45,53,57,60],[69,72,74,77,81,84]],[36,[52,55,59,62],[72,74,76,79,83,84]]];
 
-/* a soft sustained voice (attack → hold → release) */
-function pad(f,type,t,v,att,hold,rel,dst){
-  const o=A.createOscillator(),g=A.createGain();
-  o.type=type;o.frequency.value=f;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);
-  g.gain.setValueAtTime(v,t+hold);g.gain.linearRampToValueAtTime(0,t+hold+rel);
-  o.connect(g);g.connect(dst);o.start(t);o.stop(t+hold+rel+.05);
-}
-/* a music-box / celesta style note */
-function bell(f,t,v,dst,echo,len){
-  [[1,1,2.6],[2,.25,1.3],[3,.08,.7]].forEach(([m,a,d])=>{
-    const o=A.createOscillator(),g=A.createGain(),e=t+d*len;
-    o.frequency.value=f*m;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.008);g.gain.exponentialRampToValueAtTime(.0001,e);
-    o.connect(g);g.connect(dst);if(echo)g.connect(DLY);
-    o.start(t);o.stop(e+.05);
-  });
-}
-/* a short blip, optionally gliding in pitch and panned */
-function tone(f,t,d,v,o={}){
-  const os=A.createOscillator(),g=A.createGain();
-  os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);
-  if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d*(o.glide||.7));
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a||.006));g.gain.exponentialRampToValueAtTime(.0001,t+d);
-  let out=g;
-  if(o.pan&&A.createStereoPanner){out=A.createStereoPanner();out.pan.value=o.pan;g.connect(out)}
-  os.connect(g);out.connect(SB);os.start(t);os.stop(t+d+.03);
-}
-/* airy filtered-noise sweep (leaf rustle / magic whoosh) */
-function swoosh(t,d,f0,f1,v){
-  const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();
-  s.buffer=NB;s.loop=true;f.type='bandpass';f.Q.value=1.2;
-  f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);
-  s.connect(f);f.connect(g);g.connect(SB);s.start(t);s.stop(t+d+.05);
-}
+function pad(f,type,t,v,att,hold,rel,dst){const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.setValueAtTime(v,t+hold);g.gain.linearRampToValueAtTime(0,t+hold+rel);o.connect(g);g.connect(dst);o.start(t);o.stop(t+hold+rel+.05)}
+function bell(f,t,v,dst,echo,len){[[1,1,2.6],[2,.25,1.3],[3,.08,.7]].forEach(([m,a,d])=>{const o=A.createOscillator(),g=A.createGain(),e=t+d*len;o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.008);g.gain.exponentialRampToValueAtTime(.0001,e);o.connect(g);g.connect(dst);if(echo)g.connect(DLY);o.start(t);o.stop(e+.05)})}
+function tone(f,t,d,v,o={}){const os=A.createOscillator(),g=A.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d*(o.glide||.7));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a||.006));g.gain.exponentialRampToValueAtTime(.0001,t+d);let out=g;if(o.pan&&A.createStereoPanner){out=A.createStereoPanner();out.pan.value=o.pan;g.connect(out)}os.connect(g);out.connect(SB);os.start(t);os.stop(t+d+.03)}
+function swoosh(t,d,f0,f1,v){const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=NB;s.loop=true;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);s.connect(f);f.connect(g);g.connect(SB);s.start(t);s.stop(t+d+.05)}
 
-/* background music: slow pad chords + sparse dreamy melody that grows with the plant */
-function chord(c,t){
-  c[1].forEach(n=>{const f=mtof(n);pad(f,'sine',t,.05,2.6,CHL,3.4,PAD);pad(f*1.003,'triangle',t,.026,2.6,CHL,3.4,PAD);pad(f*2,'sine',t,.03,3,CHL,3.4,PAD)});
-  const b=mtof(c[0]);pad(b,'sine',t,.09,2.2,CHL,3.4,MB);pad(b*2,'triangle',t,.012,2.2,CHL,3.4,MB);
-}
+function chord(c,t){c[1].forEach(n=>{const f=mtof(n);pad(f,'sine',t,.05,2.6,CHL,3.4,PAD);pad(f*1.003,'triangle',t,.026,2.6,CHL,3.4,PAD);pad(f*2,'sine',t,.03,3,CHL,3.4,PAD)});const b=mtof(c[0]);pad(b,'sine',t,.09,2.2,CHL,3.4,MB);pad(b*2,'triangle',t,.012,2.2,CHL,3.4,MB)}
 function chordAt(t){for(let k=cl.length-1;k>=0;k--)if(cl[k].t<=t)return cl[k].c;return CH[0]}
-function melody(t){
-  const c=chordAt(t)[2];
-  mel=Math.max(0,Math.min(c.length-1,mel+[-2,-1,-1,0,1,1,2][Math.random()*7|0]));
-  bell(mtof(c[mel]),t,.15+Math.random()*.03,MB,true,1);
-  if(Math.random()<.15+.3*mood){mel=Math.min(c.length-1,mel+1);bell(mtof(c[mel]),t+.24,.12,MB,true,1)}
-}
-function tick(){
-  try{
-    if(!A||A.state!=='running')return;
-    const now=A.currentTime;
-    if(nextChord<now-.5)nextChord=now+.1;
-    if(nextNote<now-.5)nextNote=now+2.5;
-    while(nextChord<now+2){const c=CH[ck++%CH.length];cl.push({t:nextChord,c});if(cl.length>6)cl.shift();chord(c,nextChord);nextChord+=CHL}
-    while(nextNote<now+2){melody(nextNote);nextNote+=1.5+Math.random()*2.4-mood*.8}
-  }catch(e){}
-}
-function applyVol(tc){
-  try{
-    if(!A)return;const t=A.currentTime;
-    MB.gain.setTargetAtTime(musicOn?.85+.25*mood:0,t,tc||.3);
-    SB.gain.setTargetAtTime(sfxOn?1:0,t,.08);
-  }catch(e){}
-}
-function setMood(m){
-  mood=m;
-  try{if(!A)return;PAD.frequency.setTargetAtTime(800+1000*m,A.currentTime,2.5);applyVol(2)}catch(e){}
-}
-function initAudio(){
-  if(A||dead||!AC)return;
-  try{
-    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-    A=new AC();
-    const p=A.resume&&A.resume();if(p&&p.catch)p.catch(()=>{});
-    const out=A.createDynamicsCompressor();
-    out.threshold.value=-20;out.knee.value=20;out.ratio.value=3.5;out.attack.value=.01;out.release.value=.3;
-    const mst=A.createGain();mst.gain.value=.9;out.connect(mst);mst.connect(A.destination);
-    /* generated room reverb */
-    const n=A.sampleRate*3.2|0,ir=A.createBuffer(2,n,A.sampleRate);
-    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
-    const rv=A.createConvolver();rv.buffer=ir;
-    const rin=A.createBiquadFilter();rin.type='highpass';rin.frequency.value=220;
-    const rlp=A.createBiquadFilter();rlp.type='lowpass';rlp.frequency.value=3200;
-    const rout=A.createGain();rout.gain.value=.6;
-    rin.connect(rv);rv.connect(rlp);rlp.connect(rout);rout.connect(out);
-    /* buses */
-    MB=A.createGain();MB.gain.value=0;MB.connect(out);
-    SB=A.createGain();SB.gain.value=sfxOn?1:0;SB.connect(out);
-    const ms=A.createGain();ms.gain.value=.75;MB.connect(ms);ms.connect(rin);
-    const ss=A.createGain();ss.gain.value=.4;SB.connect(ss);ss.connect(rin);
-    /* dreamy echo for the melody */
-    DLY=A.createDelay(2);DLY.delayTime.value=.46;
-    const fb=A.createGain();fb.gain.value=.4;
-    const dlp=A.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=2200;
-    const dout=A.createGain();dout.gain.value=.55;
-    DLY.connect(dlp);dlp.connect(fb);fb.connect(DLY);dlp.connect(dout);dout.connect(MB);
-    /* soft pad filter that slowly "breathes" */
-    PAD=A.createBiquadFilter();PAD.type='lowpass';PAD.Q.value=.5;PAD.frequency.value=800+1000*mood;
-    const lfo=A.createOscillator(),lg=A.createGain();lfo.frequency.value=.06;lg.gain.value=200;
-    lfo.connect(lg);lg.connect(PAD.frequency);lfo.start();
-    PAD.connect(MB);
-    /* noise for water + whooshes */
-    NB=A.createBuffer(1,A.sampleRate*2,A.sampleRate);
-    const nd=NB.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-    applyVol(1.6);
-    setInterval(tick,200);
-  }catch(e){dead=true;A=null}
-}
-function wake(){
-  try{
-    if(!AC)return;
-    if(!A)initAudio();
-    else if(A.state!=='running'&&!document.hidden){const p=A.resume();if(p&&p.catch)p.catch(()=>{})}
-  }catch(e){}
-}
+function melody(t){const c=chordAt(t)[2];mel=Math.max(0,Math.min(c.length-1,mel+[-2,-1,-1,0,1,1,2][Math.random()*7|0]));bell(mtof(c[mel]),t,.15+Math.random()*.03,MB,true,1);if(Math.random()<.15+.3*mood){mel=Math.min(c.length-1,mel+1);bell(mtof(c[mel]),t+.24,.12,MB,true,1)}}
+function tick(){try{if(!A||A.state!=='running')return;const now=A.currentTime;if(nextChord<now-.5)nextChord=now+.1;if(nextNote<now-.5)nextNote=now+2.5;while(nextChord<now+2){const c=CH[ck++%CH.length];cl.push({t:nextChord,c});if(cl.length>6)cl.shift();chord(c,nextChord);nextChord+=CHL}while(nextNote<now+2){melody(nextNote);nextNote+=1.5+Math.random()*2.4-mood*.8}}catch(e){}}
+function applyVol(tc){try{if(!A)return;const t=A.currentTime;MB.gain.setTargetAtTime(musicOn?.85+.25*mood:0,t,tc||.3);SB.gain.setTargetAtTime(sfxOn?1:0,t,.08)}catch(e){}}
+function setMood(m){mood=m;try{if(!A)return;PAD.frequency.setTargetAtTime(800+1000*m,A.currentTime,2.5);applyVol(2)}catch(e){}}
+function initAudio(){if(A||dead||!AC)return;try{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}A=new AC();const p=A.resume&&A.resume();if(p&&p.catch)p.catch(()=>{});const out=A.createDynamicsCompressor();out.threshold.value=-20;out.knee.value=20;out.ratio.value=3.5;out.attack.value=.01;out.release.value=.3;const mst=A.createGain();mst.gain.value=.9;out.connect(mst);mst.connect(A.destination);const n=A.sampleRate*3.2|0,ir=A.createBuffer(2,n,A.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}const rv=A.createConvolver();rv.buffer=ir;const rin=A.createBiquadFilter();rin.type='highpass';rin.frequency.value=220;const rlp=A.createBiquadFilter();rlp.type='lowpass';rlp.frequency.value=3200;const rout=A.createGain();rout.gain.value=.6;rin.connect(rv);rv.connect(rlp);rlp.connect(rout);rout.connect(out);MB=A.createGain();MB.gain.value=0;MB.connect(out);SB=A.createGain();SB.gain.value=sfxOn?1:0;SB.connect(out);const ms=A.createGain();ms.gain.value=.75;MB.connect(ms);ms.connect(rin);const ss=A.createGain();ss.gain.value=.4;SB.connect(ss);ss.connect(rin);DLY=A.createDelay(2);DLY.delayTime.value=.46;const fb=A.createGain();fb.gain.value=.4;const dlp=A.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=2200;const dout=A.createGain();dout.gain.value=.55;DLY.connect(dlp);dlp.connect(fb);fb.connect(DLY);dlp.connect(dout);dout.connect(MB);PAD=A.createBiquadFilter();PAD.type='lowpass';PAD.Q.value=.5;PAD.frequency.value=800+1000*mood;const lfo=A.createOscillator(),lg=A.createGain();lfo.frequency.value=.06;lg.gain.value=200;lfo.connect(lg);lg.connect(PAD.frequency);lfo.start();PAD.connect(MB);NB=A.createBuffer(1,A.sampleRate*2,A.sampleRate);const nd=NB.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;applyVol(1.6);setInterval(tick,200)}catch(e){dead=true;A=null}}
+function wake(){try{if(!AC)return;if(!A)initAudio();else if(A.state!=='running'&&!document.hidden){const p=A.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
 
-/* sound effects */
 const ok=()=>A&&sfxOn&&!document.hidden;
 const PENT=[84,86,88,91,93];
 const sfx={
-  pour(){
-    if(!ok())return;
-    const t=A.currentTime+.02,d=1.9;
-    const s=A.createBufferSource();s.buffer=NB;s.loop=true;
-    const hp=A.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;
-    const lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(2000,t);lp.frequency.linearRampToValueAtTime(3400,t+d);
-    const mod=A.createGain();mod.gain.value=.75;
-    const lfo=A.createOscillator(),lg=A.createGain();lfo.frequency.value=6.5;lg.gain.value=.25;lfo.connect(lg);lg.connect(mod.gain);
-    const g=A.createGain();
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.3);g.gain.setValueAtTime(.5,t+d-.5);g.gain.linearRampToValueAtTime(0,t+d);
-    s.connect(hp);hp.connect(lp);lp.connect(mod);mod.connect(g);g.connect(SB);
-    s.start(t);lfo.start(t);s.stop(t+d+.05);lfo.stop(t+d+.05);
-    for(let k=0;k<10;k++){const f=450+Math.random()*650;tone(f,t+.1+Math.random()*1.5,.11,.09,{to:f*1.9,glide:.9})}
-  },
-  drip(dl){
-    if(!ok())return;
-    const f=mtof(PENT[Math.random()*5|0]);
-    tone(f,A.currentTime+dl,.25,.07+Math.random()*.03,{a:.004});
-  },
-  grow(n){
-    if(!ok())return;
-    const t=A.currentTime+.03,L=[72,74,76,79,81,84,86,88,91,93];
-    swoosh(t,1,350,2600,.35);
-    [0,2,4].forEach((o,k)=>bell(mtof(L[n-1+o]),t+.1+k*.13,.16,SB,false,.9));
-  },
-  bloom(){
-    if(!ok())return;
-    const t=A.currentTime+.03;
-    swoosh(t,1.8,300,4200,.5);
-    [60,64,67,71,74].forEach(m=>{pad(mtof(m),'sine',t,.05,1.2,2.6,3.6,SB);pad(mtof(m)*2,'sine',t,.02,1.2,2.6,3.6,SB)});
-    [72,76,79,83,84,88,91,95].forEach((m,k)=>bell(mtof(m),t+.2+k*.14,.16,SB,false,1.8));
-  },
-  talk(w,len){
-    if(!ok())return;
-    const her=w==='H',t=A.currentTime+.01,pan=her?.45:-.45;
-    const sc=her?[523,587,659,784,880]:[262,294,330,392,440];
-    tone(her?880:620,t,.12,.16,{to:her?1500:1050,pan});
-    const n=Math.max(3,Math.min(8,Math.round(len/50)));
-    for(let k=0;k<n;k++)tone(sc[Math.random()*5|0],t+.1+k*.07,.09,.1,{type:'triangle',pan});
-  },
-  tap(){
-    if(!ok())return;
-    tone(640,A.currentTime+.01,.07,.1,{to:420});
-  },
-  ding(){
-    if(!ok())return;
-    const t=A.currentTime+.05;
-    bell(mtof(88),t,.1,SB,false,.7);bell(mtof(91),t+.13,.1,SB,false,.7);
-  },
-  shimmer(){
-    if(!ok())return;
-    const t=A.currentTime+.05,sc=[84,86,88,91,93,96];
-    for(let k=0;k<14;k++)bell(mtof(sc[Math.random()*6|0]),t+k*.33+Math.random()*.2,.06+Math.random()*.03,SB,false,1.1);
-  },
-  chime(a){
-    if(!ok())return;
-    const t=A.currentTime+.03;
-    a.forEach((m,k)=>bell(mtof(m),t+k*.14,.13,SB,false,1.6));
-  }
+  pour(){if(!ok())return;const t=A.currentTime+.02,d=1.9;const s=A.createBufferSource();s.buffer=NB;s.loop=true;const hp=A.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;const lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(2000,t);lp.frequency.linearRampToValueAtTime(3400,t+d);const mod=A.createGain();mod.gain.value=.75;const lfo=A.createOscillator(),lg=A.createGain();lfo.frequency.value=6.5;lg.gain.value=.25;lfo.connect(lg);lg.connect(mod.gain);const g=A.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.3);g.gain.setValueAtTime(.5,t+d-.5);g.gain.linearRampToValueAtTime(0,t+d);s.connect(hp);hp.connect(lp);lp.connect(mod);mod.connect(g);g.connect(SB);s.start(t);lfo.start(t);s.stop(t+d+.05);lfo.stop(t+d+.05);for(let k=0;k<10;k++){const f=450+Math.random()*650;tone(f,t+.1+Math.random()*1.5,.11,.09,{to:f*1.9,glide:.9})}},
+  drip(dl){if(!ok())return;const f=mtof(PENT[Math.random()*5|0]);tone(f,A.currentTime+dl,.25,.07+Math.random()*.03,{a:.004})},
+  grow(n){if(!ok())return;const t=A.currentTime+.03,L=[72,74,76,79,81,84,86,88,91,93];swoosh(t,1,350,2600,.35);[0,2,4].forEach((o,k)=>bell(mtof(L[n-1+o]),t+.1+k*.13,.16,SB,false,.9))},
+  bloom(){if(!ok())return;const t=A.currentTime+.03;swoosh(t,1.8,300,4200,.5);[60,64,67,71,74].forEach(m=>{pad(mtof(m),'sine',t,.05,1.2,2.6,3.6,SB);pad(mtof(m)*2,'sine',t,.02,1.2,2.6,3.6,SB)});[72,76,79,83,84,88,91,95].forEach((m,k)=>bell(mtof(m),t+.2+k*.14,.16,SB,false,1.8))},
+  talk(w,len){if(!ok())return;const her=w==='H',t=A.currentTime+.01,pan=her?.45:-.45;const sc=her?[523,587,659,784,880]:[262,294,330,392,440];tone(her?880:620,t,.12,.16,{to:her?1500:1050,pan});const n=Math.max(3,Math.min(8,Math.round(len/50)));for(let k=0;k<n;k++)tone(sc[Math.random()*5|0],t+.1+k*.07,.09,.1,{type:'triangle',pan})},
+  tap(){if(!ok())return;tone(640,A.currentTime+.01,.07,.1,{to:420})},
+  ding(){if(!ok())return;const t=A.currentTime+.05;bell(mtof(88),t,.1,SB,false,.7);bell(mtof(91),t+.13,.1,SB,false,.7)},
+  shimmer(){if(!ok())return;const t=A.currentTime+.05,sc=[84,86,88,91,93,96];for(let k=0;k<14;k++)bell(mtof(sc[Math.random()*6|0]),t+k*.33+Math.random()*.2,.06+Math.random()*.03,SB,false,1.1)},
+  chime(a){if(!ok())return;const t=A.currentTime+.03;a.forEach((m,k)=>bell(mtof(m),t+k*.14,.13,SB,false,1.6))}
 };
-/* audio can never break the story: any sound error is swallowed */
 Object.keys(sfx).forEach(k=>{const f=sfx[k];sfx[k]=(...a)=>{try{f(...a)}catch(e){}}});
 
-/* ───── STORY ───── */
 let lv=0,q=[],qi=0,wait=false,busy=false,cur='Y';
+function setLv(n){plant.style.setProperty('--h',HT[n]+'em');document.querySelectorAll('.lf').forEach(l=>l.classList.toggle('on',+l.dataset.n<=n));flo.className='flower'+(n===6?' bud':n>6?' bloom':'');document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k<n));setMood(n/7)}
+function rain(){for(let k=0;k<16;k++){const dl=Math.random()*.9,d=document.createElement('i');d.className='drop';d.style.cssText=`left:${30+Math.random()*40}%;animation-delay:${dl}s`;d.onanimationend=()=>d.remove();$('#rain').append(d);sfx.drip(dl+.78)}}
+function show(){if(qi>=q.length){busy=false;water.disabled=false;hint.textContent='Water it again 💧';hint.classList.add('on');sfx.ding();return}const [w,t]=q[qi++],b=bub[w],box=b.querySelector('.t');box.textContent=t;box.scrollTop=0;b.classList.add('show');fig[w].classList.add('talk');cur=w;wait=true;sfx.talk(w,t.length)}
+function adv(){if(!wait)return;wait=false;bub[cur].classList.remove('show');fig[cur].classList.remove('talk');sfx.tap();setTimeout(show,320)}
+function dissolve(){const r=flo.getBoundingClientRect();for(let k=0;k<20;k++){const p=document.createElement('b'),a=Math.random()*6.283,s=50+Math.random()*130;p.className='sp';p.textContent=k%3?'✨':'🌸';p.style.cssText=`left:${r.left}px;top:${r.top}px;--x:${Math.cos(a)*s}px;--y:${Math.sin(a)*s*.8-70-Math.random()*130}px;--t:${3+Math.random()*2.5}s;animation-delay:${Math.random()*.7}s;font-size:${12+Math.random()*14}px`;p.onanimationend=()=>p.remove();document.body.append(p)}}
+function end(){dissolve();document.body.classList.add('end');sfx.shimmer();setTimeout(()=>sfx.chime([79,86]),1900);setTimeout(()=>sfx.chime([72,76,79,83,88]),4300);for(let k=0;k<22;k++){const h=document.createElement('b');h.className='hr';h.textContent=k%3?'❤️':'🌸';h.style.cssText=`left:${Math.random()*100}vw;--t:${7+Math.random()*6}s;animation-delay:${Math.random()*8}s;font-size:${14+Math.random()*16}px`;document.body.append(h)}}
 
-function setLv(n){
-  plant.style.setProperty('--h',HT[n]+'em');
-  document.querySelectorAll('.lf').forEach(l=>l.classList.toggle('on',+l.dataset.n<=n));
-  flo.className='flower'+(n===6?' bud':n>6?' bloom':'');
-  document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k<n));
-  setMood(n/7);
-}
-function rain(){
-  for(let k=0;k<16;k++){
-    const dl=Math.random()*.9,d=document.createElement('i');
-    d.className='drop';d.style.cssText=`left:${30+Math.random()*40}%;animation-delay:${dl}s`;
-    d.onanimationend=()=>d.remove();$('#rain').append(d);
-    sfx.drip(dl+.78);
-  }
-}
-function show(){
-  if(qi>=q.length){
-    busy=false;water.disabled=false;hint.textContent='Water it again 💧';hint.classList.add('on');sfx.ding();return;
-  }
-  const [w,t]=q[qi++],b=bub[w],box=b.querySelector('.t');
-  box.textContent=t;box.scrollTop=0;
-  b.classList.add('show');fig[w].classList.add('talk');cur=w;wait=true;
-  sfx.talk(w,t.length);
-}
-function adv(){
-  if(!wait)return;wait=false;
-  bub[cur].classList.remove('show');fig[cur].classList.remove('talk');
-  sfx.tap();
-  setTimeout(show,320);
-}
-/* the plant melts into floating petals + sparkles */
-function dissolve(){
-  const r=flo.getBoundingClientRect();
-  for(let k=0;k<20;k++){
-    const p=document.createElement('b'),a=Math.random()*6.283,s=50+Math.random()*130;
-    p.className='sp';p.textContent=k%3?'✨':'🌸';
-    p.style.cssText=`left:${r.left}px;top:${r.top}px;--x:${Math.cos(a)*s}px;--y:${Math.sin(a)*s*.8-70-Math.random()*130}px;--t:${3+Math.random()*2.5}s;animation-delay:${Math.random()*.7}s;font-size:${12+Math.random()*14}px`;
-    p.onanimationend=()=>p.remove();document.body.append(p);
-  }
-}
-function end(){
-  dissolve();
-  document.body.classList.add('end');
-  sfx.shimmer();
-  setTimeout(()=>sfx.chime([79,86]),1900);
-  setTimeout(()=>sfx.chime([72,76,79,83,88]),4300);
-  for(let k=0;k<22;k++){const h=document.createElement('b');h.className='hr';h.textContent=k%3?'❤️':'🌸';h.style.cssText=`left:${Math.random()*100}vw;--t:${7+Math.random()*6}s;animation-delay:${Math.random()*8}s;font-size:${14+Math.random()*16}px`;document.body.append(h)}
-}
+water.onclick=()=>{if(busy)return;busy=true;water.disabled=true;hint.classList.remove('on');document.body.classList.add('go');wake();sfx.pour();water.classList.add('pour');setTimeout(()=>water.classList.remove('pour'),1800);rain();const n=++lv;setTimeout(()=>{setLv(n);if(n>6)sfx.bloom();else sfx.grow(n)},800);if(n>6)setTimeout(end,5600);else setTimeout(()=>{q=M[n-1];qi=0;show()},3000)};
 
-water.onclick=()=>{
-  if(busy)return;
-  busy=true;water.disabled=true;hint.classList.remove('on');document.body.classList.add('go');
-  wake();sfx.pour();
-  water.classList.add('pour');setTimeout(()=>water.classList.remove('pour'),1800);
-  rain();
-  const n=++lv;
-  /* the plant reacts once the first drops reach the soil */
-  setTimeout(()=>{setLv(n);if(n>6)sfx.bloom();else sfx.grow(n)},800);
-  if(n>6)setTimeout(end,5600);
-  else setTimeout(()=>{q=M[n-1];qi=0;show()},3000);
-};
-
-/* sound toggles */
 const tm=$('#tm'),ts=$('#ts');
 tm.onclick=()=>{musicOn=!musicOn;tm.classList.toggle('off',!musicOn);tm.setAttribute('aria-pressed',musicOn);applyVol(.3)};
 ts.onclick=()=>{sfxOn=!sfxOn;ts.classList.toggle('off',!sfxOn);ts.setAttribute('aria-pressed',sfxOn);applyVol(.3)};
 
-/* input: tap anywhere to continue · audio unlocks on the first gesture */
 ['click','touchend','keydown'].forEach(ev=>addEventListener(ev,wake,{capture:true}));
-document.addEventListener('click',e=>{
-  if(e.target.closest('#water,#tg'))return;
-  if(e.target.classList.contains('t')&&e.offsetX>e.target.clientWidth)return; /* clicked a scrollbar */
-  adv();
-});
+document.addEventListener('click',e=>{if(e.target.closest('#water,#tg'))return;if(e.target.classList.contains('t')&&e.offsetX>e.target.clientWidth)return;adv()});
 addEventListener('keydown',e=>{if(wait&&!e.target.closest('#tg')&&(e.key===' '||e.key==='Enter')){e.preventDefault();adv()}});
-document.addEventListener('visibilitychange',()=>{
-  try{if(!A)return;if(document.hidden)A.suspend();else wake()}catch(e){}
-});
-
+document.addEventListener('visibilitychange',()=>{try{if(!A)return;if(document.hidden)A.suspend();else wake()}catch(e){}});
 setLv(0);
 </script>
 </body>
